@@ -3,6 +3,11 @@ name: CI
 on:
   push:
   pull_request:
+  # Weekly, so advisories published between commits fail pip-audit, and the container job
+  # builds the image with Debian's current ffmpeg (docs/threat-model.md T1, T15).
+  schedule:
+    - cron: "17 13 * * 1"  # Mondays 13:17 UTC
+  workflow_dispatch:
 
 permissions:
   contents: read
