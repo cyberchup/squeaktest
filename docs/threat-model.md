@@ -444,14 +444,17 @@ In order of value for effort:
 3. ~~**Add a LAN listen address to `compose.yaml`** (T9).~~ Done on 2026-10-28 (D30), with
    `docker compose up` itself now run in CI. The restart policy and a log size cap were added
    on 2026-10-19 (T12, T6).
-4. **Scan the image and rebuild it on a schedule** (T1, T15). A CI job.
+4. **Scan the image and rebuild it on a schedule** (T1, T15). A CI job. Partly done on
+   2026-12-08: CI runs weekly, so pip-audit and a fresh image build with Debian's current
+   ffmpeg run between commits. Still open: scanning the image's Debian packages, and
+   rebuilding the homelab's own image on a schedule.
 5. **TLS through a reverse proxy before real recordings** (T7, T8). Homelab setup, then verify
    the proxy hop count.
 6. **Decode in a separate sandbox** (T1). The biggest change; a Phase 5 candidate.
 
 ## What's verified and what isn't
 
-- **Tested on every push:** the controls cited with test names above (`uv run pytest`), the
+- **Tested on every push and weekly:** the controls cited with test names above (`uv run pytest`), the
   image's own hardening (`scripts/check_image.sh`: UID 1000, read-only code and model, starts
   with no capabilities on a read-only filesystem), and `docker compose up` with the model
   mounted (`scripts/check_compose.sh`). That last one checks that Docker applied every
