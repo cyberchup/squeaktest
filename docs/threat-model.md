@@ -393,7 +393,8 @@ free of a backdoor. squeaktest's own evaluation (Phase 2) is the check on its be
 - Debian's packages (ffmpeg and its libraries) aren't pinned: each build installs whatever is
   current. That brings in security fixes, but builds aren't reproducible, and nothing scans the
   image's OS packages for known vulnerabilities.
-- Digest bumps and rebuilds are manual (D26).
+- Dependabot proposes digest bumps (since 2026-12-28), but merging them and rebuilding the
+  homelab's image are manual (D26).
 - The homelab builds the image from source, so there's no signed image to check.
 
 **Would reduce it:** scan the image in CI (Trivy or Grype, for example), rebuild on a schedule,

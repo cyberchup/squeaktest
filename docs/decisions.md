@@ -704,7 +704,8 @@ code and model, offline libraries, and pinned contents.
 - MP3 and M4A files with cover art are rejected, with a message that says what's allowed.
   Detection quality is unaffected.
 - The image gets Debian's security fixes, and new base images, only when it's rebuilt and the
-  digests are bumped. Neither is automated yet.
+  digests are bumped. Neither was automated at first. Since 2026-12-28 Dependabot opens PRs
+  for the digests; rebuilding the homelab's image is still manual.
 - `WEIGHTS=included` adds about 1.3 GB to the image; the container itself never needs the
   network.
 - **Untested:** `docker compose up` itself (no local container engine was available). CI builds
